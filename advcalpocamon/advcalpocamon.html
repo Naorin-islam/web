@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Pokémon Scientific Calculator</title>
+
+<style>
+body {
+    background: linear-gradient(#ffcc00, #ff3d3d);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Comic Sans MS", cursive;
+}
+
+.calculator {
+    width: 360px;
+    background: #fff;
+    border-radius: 30px;
+    padding: 20px;
+    border: 6px solid #000;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+}
+
+.header {
+    text-align: center;
+}
+
+.header img {
+    width: 80px;
+}
+
+.header h2 {
+    color: #ff3d3d;
+    margin: 5px 0 10px;
+}
+
+#display {
+    width: 100%;
+    height: 55px;
+    font-size: 22px;
+    text-align: right;
+    border-radius: 15px;
+    border: 3px solid #000;
+    padding-right: 10px;
+    margin-bottom: 12px;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+}
+
+button {
+    height: 45px;
+    border-radius: 50%;
+    border: 2px solid #000;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:active {
+    transform: scale(0.9);
+}
+
+.num { background: #ffeb3b; }
+.op { background: #ff9800; }
+.func { background: #90caf9; }
+.equal { background: #4caf50; color: #fff; }
+.clear { background: #f44336; color: #fff; }
+</style>
+</head>
+
+<body>
+
+<div class="calculator">
+    <div class="header">
+        <img src="Screenshot 2026-01-02 000231.png">
+        <h2>Pokémon Scientific</h2>
+    </div>
+
+    <input type="text" id="display" readonly>
+
+    <div class="buttons">
+        <button class="clear" onclick="clearAll()">AC</button>
+        <button class="func" onclick="del()">DEL</button>
+        <button class="func" onclick="add('Math.PI')">π</button>
+        <button class="func" onclick="add('Math.E')">e</button>
+        <button class="op" onclick="add('/')">÷</button>
+
+        <button class="func" onclick="sin()">sin</button>
+        <button class="func" onclick="cos()">cos</button>
+        <button class="func" onclick="tan()">tan</button>
+        <button class="func" onclick="log()">log</button>
+        <button class="op" onclick="add('*')">×</button>
+
+        <button class="func" onclick="ln()">ln</button>
+        <button class="func" onclick="sqrt()">√</button>
+        <button class="func" onclick="square()">x²</button>
+        <button class="func" onclick="power()">xʸ</button>
+        <button class="op" onclick="add('-')">−</button>
+
+        <button class="num" onclick="add('7')">7</button>
+        <button class="num" onclick="add('8')">8</button>
+        <button class="num" onclick="add('9')">9</button>
+        <button class="func" onclick="percent()">%</button>
+        <button class="op" onclick="add('+')">+</button>
+
+        <button class="num" onclick="add('4')">4</button>
+        <button class="num" onclick="add('5')">5</button>
+        <button class="num" onclick="add('6')">6</button>
+        <button class="equal" onclick="calculate()">=</button>
+        <button class="num" onclick="add('.')">.</button>
+
+        <button class="num" onclick="add('1')">1</button>
+        <button class="num" onclick="add('2')">2</button>
+        <button class="num" onclick="add('3')">3</button>
+        <button class="num" onclick="add('0')">0</button>
+    </div>
+</div>
+
+<script>
+let d = document.getElementById("display");
+
+function add(v) { d.value += v; }
+function clearAll() { d.value = ""; }
+function del() { d.value = d.value.slice(0, -1); }
+
+function calculate() {
+    try { d.value = eval(d.value); }
+    catch { d.value = "Error"; }
+}
+
+function sin() { d.value = Math.sin(eval(d.value)); }
+function cos() { d.value = Math.cos(eval(d.value)); }
+function tan() { d.value = Math.tan(eval(d.value)); }
+function log() { d.value = Math.log10(eval(d.value)); }
+function ln() { d.value = Math.log(eval(d.value)); }
+function sqrt() { d.value = Math.sqrt(eval(d.value)); }
+function square() { d.value = Math.pow(eval(d.value), 2); }
+function power() {
+    let base = eval(d.value);
+    let exp = prompt("Enter power:");
+    if (exp !== null) d.value = Math.pow(base, exp);
+}
+function percent() { d.value = eval(d.value) / 100; }
+</script>
+
+</body>
+</html>
